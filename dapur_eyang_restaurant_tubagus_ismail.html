@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Eyang Restaurant - Tubagus Ismail | Masakan Indonesia Autentik di Bandung</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display untuk sentuhan hangat dan elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        wood: {
+                            50: '#F5EFE6',
+                            100: '#EAE0D0',
+                            600: '#7C5A3D',
+                            700: '#5C4033',
+                            800: '#432E24',
+                            900: '#2D1E17',
+                        },
+                        leaf: {
+                            600: '#2E6B4E',
+                            700: '#23533C',
+                        },
+                        gold: '#C89B3C',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8B6A6;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7C5A3D;
+        }
+    </style>
+</head>
+<body class="bg-cream text-wood-900 font-sans antialiased selection:bg-leaf-600 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-wood-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-wood-700 text-cream flex items-center justify-center shadow-sm group-hover:bg-leaf-600 transition-colors">
+                    <i data-lucide="utensils" class="w-5 h-5"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-serif font-bold text-lg sm:text-xl text-wood-900 block">Dapur Eyang</span>
+                    <span class="text-[10px] sm:text-xs text-wood-600 tracking-wider uppercase font-medium">Tubagus Ismail</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-wood-700">
+                <a href="#tentang" class="hover:text-leaf-600 transition-colors">Tentang</a>
+                <a href="#menu" class="hover:text-leaf-600 transition-colors">Menu</a>
+                <a href="#ulasan" class="hover:text-leaf-600 transition-colors">Ulasan</a>
+                <a href="#lokasi" class="hover:text-leaf-600 transition-colors">Lokasi</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-wood-50 hover:bg-wood-100 text-wood-800 transition-colors" aria-label="Buka Keranjang Pesanan">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="nav-cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-leaf-600 text-white text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+                </button>
+                <a href="#menu" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-wood-700 hover:bg-wood-800 text-cream text-sm font-semibold shadow-sm transition-all">
+                    Pesan / Reservasi
+                </a>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-wood-50 hover:bg-wood-100 text-wood-800" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-wood-100 bg-cream px-4 py-3 space-y-1 shadow-lg">
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-wood-800 hover:bg-wood-50">Tentang</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-wood-800 hover:bg-wood-50">Menu</a>
+            <a href="#ulasan" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-wood-800 hover:bg-wood-50">Ulasan</a>
+            <a href="#lokasi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-wood-800 hover:bg-wood-50">Lokasi</a>
+            <button onclick="toggleMobileMenu(); openCartModal();" class="w-full mt-2 py-2.5 px-3 rounded-xl bg-wood-700 text-cream text-sm font-semibold text-center">
+                Pesan / Reservasi
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-wood-50 to-cream pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <!-- Status & Rating Badges -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-wood-100 shadow-sm text-xs sm:text-sm font-semibold text-wood-800">
+                        <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+                        <span>4,5</span>
+                        <span class="text-wood-600 font-normal">(1.460 ulasan Google Maps)</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-medium text-amber-900">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Buka kembali Jumat pukul 13.00
+                    </div>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-wood-900 leading-[1.15]">
+                    Kehangatan Masakan Rumahan <span class="text-leaf-600 italic">Indonesia</span> di Tengah Bandung
+                </h1>
+
+                <p class="text-base sm:text-lg text-wood-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Nikmati sajian khas Nusantara dan Sunda dengan cita rasa autentik, suasana nyaman seperti di rumah sendiri, dan harga bersahabat <strong class="text-wood-800">Rp 25.000 – 50.000</strong> per orang.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-wood-700 hover:bg-wood-800 text-cream font-semibold shadow-md hover:shadow-lg transition-all">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        Lihat Menu
+                    </a>
+                    <button onclick="openDirectWhatsApp()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-leaf-600 hover:bg-leaf-700 text-white font-semibold shadow-md hover:shadow-lg transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Pesan via WhatsApp
+                    </button>
+                </div>
+
+                <!-- Quick Info -->
+                <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-wood-600">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-wood-700"></i>
+                        Jl. Tubagus Ismail No.11, Coblong
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-wood-700"></i>
+                        Jumat – Rabu, 13.00 – 21.00
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right Visual Card -->
+            <div class="lg:col-span-5">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <div class="absolute -inset-3 bg-gradient-to-tr from-leaf-600/15 to-gold/20 rounded-[2rem] blur-lg"></div>
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-xl border-4 border-white bg-wood-100 aspect-[4/3] sm:aspect-square lg:aspect-[4/4.2]">
+                        <img src="https://placehold.co/800x840/5C4033/FAF6F0?text=Dapur+Eyang%0AMasakan+Rumahan" alt="Sajian Masakan Indonesia Dapur Eyang" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x840/5C4033/FAF6F0?text=Dapur+Eyang'">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-wood-900/90 via-wood-900/50 to-transparent p-6 text-cream">
+                            <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-1">Favorit Pelanggan</p>
+                            <p class="font-serif text-xl font-bold">Restoran Indonesia • Sekeloa</p>
+                            <p class="text-xs text-cream/80 mt-1">Cocok untuk makan keluarga, teman, maupun pesan antar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Layanan (Tentang) -->
+    <section id="tentang" class="py-12 sm:py-16 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-wood-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-wood-50 text-wood-700 flex items-center justify-center mb-4">
+                        <i data-lucide="utensils-crossed" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-wood-900 mb-2">Makan di Tempat</h3>
+                    <p class="text-sm text-wood-600 leading-relaxed">
+                        Suasana rumah yang hangat dan nyaman di kawasan Tubagus Ismail, cocok untuk makan siang maupun makan malam bersama orang terdekat.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-wood-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center mb-4">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-wood-900 mb-2">Bawa Pulang</h3>
+                    <p class="text-sm text-wood-600 leading-relaxed">
+                        Pesan lebih cepat lewat website atau WhatsApp, kami siapkan rapi agar siap diambil tanpa perlu menunggu lama di lokasi.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-wood-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 text-wood-800 flex items-center justify-center mb-4">
+                        <i data-lucide="bike" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-wood-900 mb-2">Antar Tanpa Bertemu</h3>
+                    <p class="text-sm text-wood-600 leading-relaxed">
+                        Pengantaran praktis dan higienis dengan kemasan rapat. Cukup tuliskan catatan pengantaran saat memesan via WhatsApp.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Interaktif -->
+    <section id="menu" class="py-16 sm:py-20 bg-wood-50/70 border-y border-wood-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-leaf-600">Pilihan Sajian</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-2">Menu Dapur Eyang</h2>
+                <p class="text-sm sm:text-base text-wood-600 mt-2">Pilih hidangan favoritmu, tambahkan ke keranjang, lalu kirim pesanan otomatis ke WhatsApp kami.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filters" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 mb-8 no-scrollbar">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+
+            <!-- Demo Notice -->
+            <div class="mt-8 p-4 rounded-2xl bg-white/80 border border-wood-100 text-center">
+                <p class="text-xs text-wood-600">
+                    <strong>Catatan:</strong> Daftar menu, foto ilustrasi, dan harga di atas bersifat contoh/demo untuk keperluan presentasi website Dapur Eyang Restaurant - Tubagus Ismail.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ulasan Pelanggan -->
+    <section id="ulasan" class="py-16 sm:py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-leaf-600">Kata Pelanggan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-2">Dipercaya Ribuan Pengunjung</h2>
+                </div>
+                <div class="inline-flex items-center gap-4 bg-white px-5 py-3.5 rounded-2xl border border-wood-100 shadow-sm">
+                    <div class="text-3xl font-bold text-wood-900 font-serif">4,5<span class="text-base text-wood-600 font-sans font-normal">/5</span></div>
+                    <div>
+                        <div class="flex items-center gap-0.5 text-gold mb-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star-half" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-xs text-wood-600 font-medium">1.460 ulasan di Google Maps</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Testimoni 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-wood-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-sm text-wood-700 leading-relaxed italic">
+                            "Masakan Indonesianya berasa banget kayak masakan rumah sendiri. Bumbunya pas, porsinya kenyang, dan harganya ramah di kantong mahasiswa maupun keluarga."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-wood-50 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-wood-100 text-wood-700 font-bold text-sm flex items-center justify-center">R</div>
+                        <div>
+                            <p class="text-sm font-semibold text-wood-900">Rina Pratiwi</p>
+                            <p class="text-xs text-wood-600">Contoh Ulasan Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-wood-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-sm text-wood-700 leading-relaxed italic">
+                            "Tempatnya tenang dan nyaman di area Tubagus Ismail. Cocok buat makan bareng keluarga. Sambalnya juara dan ayam gorengnya empuk."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-wood-50 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-leaf-600/15 text-leaf-600 font-bold text-sm flex items-center justify-center">B</div>
+                        <div>
+                            <p class="text-sm font-semibold text-wood-900">Budi Santoso</p>
+                            <p class="text-xs text-wood-600">Contoh Ulasan Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-wood-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-gold mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star-half" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-sm text-wood-700 leading-relaxed italic">
+                            "Sering pesan bawa pulang kalau lagi malas masak. Pengemasannya rapi, cepat, dan rasanya tetap enak saat sampai di rumah."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-wood-50 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gold/20 text-wood-800 font-bold text-sm flex items-center justify-center">D</div>
+                        <div>
+                            <p class="text-sm font-semibold text-wood-900">Dina Wulandari</p>
+                            <p class="text-xs text-wood-600">Contoh Ulasan Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Kontak -->
+    <section id="lokasi" class="py-16 sm:py-20 bg-wood-900 text-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold">Kunjungi Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Lokasi & Jam Operasional</h2>
+                </div>
+
+                <div class="space-y-4 text-sm sm:text-base text-cream/85">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Alamat</p>
+                            <p class="leading-relaxed">Jl. Tubagus Ismail No.11, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="clock" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Jam Buka</p>
+                            <p>Jumat – Rabu: 13.00 – 21.00 WIB</p>
+                            <p class="text-xs text-gold mt-0.5">Catatan: Buka kembali Jumat pukul 13.00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Telepon</p>
+                            <p>(022) 2503515</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dapur+Eyang+Restaurant+Tubagus+Ismail+Bandung" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gold hover:bg-amber-500 text-wood-900 font-semibold transition-colors">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Buka di Google Maps
+                    </a>
+                    <a href="tel:0222503515" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        Telepon (022) 2503515
+                    </a>
+                </div>
+            </div>
+
+            <!-- Simple Stylized Map Card -->
+            <div class="lg:col-span-6">
+                <div class="rounded-3xl overflow-hidden bg-wood-800 border border-white/10 p-6 sm:p-8 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gold/20 text-gold mx-auto flex items-center justify-center">
+                        <i data-lucide="map" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">Dapur Eyang Restaurant</h3>
+                    <p class="text-sm text-cream/75 max-w-sm mx-auto">
+                        Terletak strategis di kawasan Sekeloa, Kecamatan Coblong, Kota Bandung. Mudah dijangkau dari area Dago dan Dipatiukur.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 text-xs text-cream/80 font-mono">
+                        Kode Plus: 4J88+2J Sekeloa, Bandung
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-wood-900 border-t border-white/10 py-6 text-center text-xs text-cream/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>&copy; 2026 Dapur Eyang Restaurant - Tubagus Ismail. All rights reserved.</p>
+            <p>Konsep Demo Website • Mobile-First & Siap Pakai</p>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Cart Bar -->
+    <div id="floating-cart-bar" class="hidden fixed bottom-4 inset-x-4 z-30 max-w-md mx-auto">
+        <button onclick="openCartModal()" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-wood-800 text-cream shadow-xl border border-wood-700 hover:bg-wood-900 transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl bg-leaf-600 text-white text-sm font-bold flex items-center justify-center" id="floating-cart-count">0</div>
+                <span class="text-sm font-medium">Lihat Pesanan</span>
+            </div>
+            <span class="font-bold text-gold" id="floating-cart-total">Rp 0</span>
+        </button>
+    </div>
+
+    <!-- Modal Keranjang & Checkout WhatsApp -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-wood-900/60 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-cream w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-white border-b border-wood-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif font-bold text-xl text-wood-900">Keranjang Pesanan</h3>
+                    <p class="text-xs text-wood-600">Lengkapi data untuk kirim pesanan ke WhatsApp</p>
+                </div>
+                <button onclick="closeCartModal()" class="p-2 rounded-xl hover:bg-wood-50 text-wood-600" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+                <!-- Cart Items Container -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Diisi oleh JS -->
+                </div>
+
+                <!-- Summary -->
+                <div id="cart-summary" class="hidden pt-4 border-t border-wood-100 flex items-center justify-between">
+                    <span class="font-semibold text-wood-700">Total Estimasi</span>
+                    <span id="cart-modal-total" class="font-serif text-xl font-bold text-wood-900">Rp 0</span>
+                </div>
+
+                <!-- Form Input -->
+                <div id="cart-form" class="hidden space-y-3 pt-2">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-semibold text-wood-700 mb-1">Nama Pemesan *</label>
+                        <input type="text" id="customer-name" placeholder="Contoh: Andi" class="w-full px-4 py-2.5 rounded-xl bg-white border border-wood-100 text-sm focus:outline-none focus:ring-2 focus:ring-leaf-600">
+                    </div>
+                    <div>
+                        <label for="order-type" class="block text-xs font-semibold text-wood-700 mb-1">Tipe Pesanan</label>
+                        <select id="order-type" class="w-full px-4 py-2.5 rounded-xl bg-white border border-wood-100 text-sm focus:outline-none focus:ring-2 focus:ring-leaf-600">
+                            <option value="Makan di tempat">Makan di tempat</option>
+                            <option value="Bawa pulang">Bawa pulang</option>
+                            <option value="Antar tanpa bertemu">Antar tanpa bertemu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="order-note" class="block text-xs font-semibold text-wood-700 mb-1">Catatan (Opsional)</label>
+                        <input type="text" id="order-note" placeholder="Contoh: Sambal dipisah / jam datang" class="w-full px-4 py-2.5 rounded-xl bg-white border border-wood-100 text-sm focus:outline-none focus:ring-2 focus:ring-leaf-600">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 sm:p-6 bg-white border-t border-wood-100">
+                <button id="checkout-wa-btn" onclick="sendOrderToWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-leaf-600 hover:bg-leaf-700 text-white font-semibold shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Kirim Pesanan ke WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast (Pengganti alert) -->
+    <div id="toast" class="hidden fixed top-20 right-4 z-50 px-4 py-3 rounded-xl bg-wood-900 text-cream text-sm font-medium shadow-lg flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+        <span id="toast-message">Ditambahkan ke keranjang</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Menu Contoh (Realistis khas Indonesia / Sunda)
+        const MENU_ITEMS = [
+            {
+                id: 1,
+                name: 'Nasi Timbel Komplit Ayam',
+                category: 'Makanan Utama',
+                price: 38000,
+                desc: 'Nasi pulen hangat dibungkus daun pisang, ayam goreng lengkuas, tahu, tempe, sayur asem, dan sambal terasi.',
+                tag: 'Terlaris'
+            },
+            {
+                id: 2,
+                name: 'Nasi Goreng Kampung Eyang',
+                category: 'Makanan Utama',
+                price: 32000,
+                desc: 'Nasi goreng bumbu rempah rumahan dengan suwiran ayam, telur ceplok, kerupuk, dan acar segar.',
+                tag: 'Favorit'
+            },
+            {
+                id: 3,
+                name: 'Sop Buntut Rumahan',
+                category: 'Makanan Utama',
+                price: 45000,
+                desc: 'Kuah kaldu bening gurih dengan potongan buntut empuk, kentang, wortel, emping, dan sambal hijau.',
+                tag: ''
+            },
+            {
+                id: 4,
+                name: 'Empal Gepuk & Sambal',
+                category: 'Lauk & Sayur',
+                price: 30000,
+                desc: 'Daging sapi pilihan yang dimasak manis gurih hingga empuk, cocok disantap dengan nasi hangat.',
+                tag: 'Favorit'
+            },
+            {
+                id: 5,
+                name: 'Karedok Sunda Segar',
+                category: 'Lauk & Sayur',
+                price: 20000,
+                desc: 'Sayuran segar dengan siraman bumbu kacang kencur yang wangi dan kerupuk.',
+                tag: ''
+            },
+            {
+                id: 6,
+                name: 'Tumis Genjer Terasi',
+                category: 'Lauk & Sayur',
+                price: 18000,
+                desc: 'Tumisan khas Sunda dengan aroma terasi dan sedikit rasa pedas yang menggugah selera.',
+                tag: ''
+            },
+            {
+                id: 7,
+                name: 'Es Teh Manis Melati',
+                category: 'Minuman',
+                price: 15000,
+                desc: 'Teh seduh wangi melati disajikan dingin dengan manis yang pas.',
+                tag: ''
+            },
+            {
+                id: 8,
+                name: 'Es Jeruk Peras Murni',
+                category: 'Minuman',
+                price: 18000,
+                desc: 'Perasan jeruk segar asli tanpa pemanis buatan, menyegarkan setelah makan.',
+                tag: ''
+            },
+            {
+                id: 9,
+                name: 'Paket Hemat Berdua',
+                category: 'Paket Hemat',
+                price: 45000,
+                desc: '1 porsi Nasi Timbel Komplit + 1 porsi Karedok + 2 Es Teh Manis untuk dinikmati bersama.',
+                tag: 'Hemat'
+            }
+        ];
+
+        const CATEGORIES = ['Semua', 'Makanan Utama', 'Lauk & Sayur', 'Minuman', 'Paket Hemat'];
+        let activeCategory = 'Semua';
+        let cart = {}; // Format: { itemId: quantity }
+
+        // Helper format Rupiah
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        // Render Filter Buttons
+        function renderFilters() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="setCategory('${cat}')"
+                        class="shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                            isActive 
+                                ? 'bg-wood-700 text-cream shadow-sm' 
+                                : 'bg-white text-wood-700 border border-wood-100 hover:bg-wood-100'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(category) {
+            activeCategory = category;
+            renderFilters();
+            renderMenu();
+        }
+
+        // Render Menu Cards
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = activeCategory === 'Semua' 
+                ? MENU_ITEMS 
+                : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                const encodedTitle = encodeURIComponent(item.name);
+                return `
+                    <div class="bg-white rounded-2xl border border-wood-100 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="relative h-44 bg-wood-100">
+                            <img 
+                                src="https://placehold.co/600x400/EAE0D0/5C4033?text=${encodedTitle}" 
+                                alt="${item.name}" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                            ${item.tag ? `
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-wood-900/85 text-gold text-[11px] font-semibold backdrop-blur-sm">
+                                    ${item.tag}
+                                </span>
+                            ` : ''}
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-serif font-bold text-lg text-wood-900 leading-snug">${item.name}</h3>
+                            </div>
+                            <p class="text-xs text-wood-600 leading-relaxed mb-4 flex-1">${item.desc}</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-wood-50">
+                                <span class="font-bold text-wood-800">${formatRupiah(item.price)}</span>
+                                ${qty === 0 ? `
+                                    <button onclick="addToCart(${item.id})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-leaf-600 hover:bg-leaf-700 text-white text-xs font-semibold transition-colors">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        Tambah
+                                    </button>
+                                ` : `
+                                    <div class="inline-flex items-center gap-2 bg-wood-50 rounded-xl p-1 border border-wood-100">
+                                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-wood-800 hover:bg-wood-100 flex items-center justify-center font-bold shadow-sm">-</button>
+                                        <span class="text-sm font-bold text-wood-900 w-5 text-center">${qty}</span>
+                                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-leaf-600 text-white hover:bg-leaf-700 flex items-center justify-center font-bold shadow-sm">+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Cart Logic
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            const item = MENU_ITEMS.find(m => m.id === id);
+            showToast(`${item.name} ditambahkan`);
+            updateCartUI();
+            renderMenu();
+        }
+
+        function updateQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id] += delta;
+            if (cart[id] <= 0) {
+                delete cart[id];
+            }
+            updateCartUI();
+            renderMenu();
+            renderCartModalItems();
+        }
+
+        function getCartTotals() {
+            let totalQty = 0;
+            let totalPrice = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = MENU_ITEMS.find(m => m.id === Number(id));
+                if (item) {
+                    totalQty += qty;
+                    totalPrice += item.price * qty;
+                }
+            }
+            return { totalQty, totalPrice };
+        }
+
+        function updateCartUI() {
+            const { totalQty, totalPrice } = getCartTotals();
+            const navBadge = document.getElementById('nav-cart-badge');
+            const floatingBar = document.getElementById('floating-cart-bar');
+            const floatingCount = document.getElementById('floating-cart-count');
+            const floatingTotal = document.getElementById('floating-cart-total');
+
+            if (totalQty > 0) {
+                navBadge.textContent = totalQty;
+                navBadge.classList.remove('hidden');
+                floatingCount.textContent = totalQty;
+                floatingTotal.textContent = formatRupiah(totalPrice);
+                floatingBar.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+                floatingBar.classList.add('hidden');
+            }
+        }
+
+        // Modal Functions
+        function openCartModal() {
+            renderCartModalItems();
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function renderCartModalItems() {
+            const container = document.getElementById('cart-items-container');
+            const summary = document.getElementById('cart-summary');
+            const form = document.getElementById('cart-form');
+            const checkoutBtn = document.getElementById('checkout-wa-btn');
+            const { totalQty, totalPrice } = getCartTotals();
+
+            if (totalQty === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-wood-50 text-wood-600 mx-auto flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-semibold text-wood-800">Keranjang masih kosong</p>
+                        <p class="text-xs text-wood-600">Pilih menu favoritmu terlebih dahulu.</p>
+                    </div>
+                `;
+                summary.classList.add('hidden');
+                form.classList.add('hidden');
+                checkoutBtn.disabled = true;
+                lucide.createIcons();
+                return;
+            }
+
+            summary.classList.remove('hidden');
+            form.classList.remove('hidden');
+            checkoutBtn.disabled = false;
+            document.getElementById('cart-modal-total').textContent = formatRupiah(totalPrice);
+
+            container.innerHTML = Object.entries(cart).map(([id, qty]) => {
+                const item = MENU_ITEMS.find(m => m.id === Number(id));
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-wood-100">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-sm text-wood-900 truncate">${item.name}</p>
+                            <p class="text-xs text-wood-600">${formatRupiah(item.price)} × ${qty} = <strong class="text-wood-800">${formatRupiah(item.price * qty)}</strong></p>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 bg-wood-50 rounded-xl p-1 shrink-0">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-wood-800 hover:bg-wood-100 flex items-center justify-center font-bold shadow-sm">-</button>
+                            <span class="text-xs font-bold text-wood-900 w-5 text-center">${qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-leaf-600 text-white hover:bg-leaf-700 flex items-center justify-center font-bold shadow-sm">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // WhatsApp Integration (Menggunakan nomor demo; pemilik dapat mengganti dengan nomor WA resmi)
+        function sendOrderToWhatsApp() {
+            const nameInput = document.getElementById('customer-name');
+            const customerName = nameInput.value.trim();
+            if (!customerName) {
+                nameInput.focus();
+                showToast('Mohon isi nama pemesan terlebih dahulu');
+                return;
+            }
+
+            const orderType = document.getElementById('order-type').value;
+            const note = document.getElementById('order-note').value.trim();
+            const { totalPrice } = getCartTotals();
+
+            let lines = [
+                'Halo *Dapur Eyang Restaurant - Tubagus Ismail*,',
+                'Saya ingin memesan:',
+                ''
+            ];
+
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = MENU_ITEMS.find(m => m.id === Number(id));
+                lines.push(`• ${item.name} (${qty}x) - ${formatRupiah(item.price * qty)}`);
+            }
+
+            lines.push('');
+            lines.push(`*Total Estimasi:* ${formatRupiah(totalPrice)}`);
+            lines.push(`*Nama:* ${customerName}`);
+            lines.push(`*Tipe Pesanan:* ${orderType}`);
+            if (note) {
+                lines.push(`*Catatan:* ${note}`);
+            }
+
+            const message = encodeURIComponent(lines.join('\n'));
+            // Menggunakan nomor placeholder demo (silakan ganti dengan nomor WA resmi restoran)
+            window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+        }
+
+        function openDirectWhatsApp() {
+            const message = encodeURIComponent('Halo Dapur Eyang Restaurant - Tubagus Ismail, saya ingin bertanya tentang menu / reservasi meja.');
+            window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+        }
+
+        // UI Helpers
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('cart-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'cart-modal') closeCartModal();
+        });
+
+        // Initial Render
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFilters();
+            renderMenu();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
